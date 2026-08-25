@@ -1,0 +1,11 @@
+packages:
+  - dsh-plugin
+
+# DSH provides @deepseek-ai/* at runtime. They are peer dependencies rather
+# than plugin build dependencies, so do not fetch them from a public registry.
+autoInstallPeers: false
+
+# pnpm 11 defaults to denying dependency lifecycle scripts. esbuild needs its
+# install script to place the platform binary used by the plugin build.
+allowBuilds:
+  esbuild: true

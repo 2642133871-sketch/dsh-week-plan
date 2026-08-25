@@ -1,0 +1,15 @@
+# Week Plan Plugin — DSH bundle patch（随 dsh plugin add 安装时生效）
+#
+# 行名必须是「裸包名」，ClientModuleRegistry 才能扫描到 dsh.client
+# 声明并服务 lib/client.js（周历视图）。
+#
+# 本地开发（不安装、仅宿主工具）可以改用文件路径行。路径应替换为
+# 当前机器上的插件构建产物，不要把本机绝对路径提交到仓库：
+#   - insert:
+#       - id: week-plan
+#         name: 'file:///你的项目路径/dsh-plugin/lib/index.js'
+# 文件路径行不会被 client 扫描（无周历视图），仅 host 工具生效。
+
+- insert:
+    - id: week-plan
+      name: 'dsh-week-plan'

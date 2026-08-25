@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "排期建议",
+  "description": "每条待办对应一条排期建议。校验、重试、确认由你的代码与流程负责,本 schema 只约束结构。",
+  "type": "object",
+  "required": ["task_id", "date", "start_time", "end_time", "priority", "reason"],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "description": "对应 tasks.txt 的条目编号"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "安排日期,ISO 格式,须落在 constraints.json 的本周范围内"
+    },
+    "start_time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "description": "开始时间,24 小时制 HH:MM"
+    },
+    "end_time": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "description": "结束时间,24 小时制 HH:MM,须晚于 start_time"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["高", "中", "低"],
+      "description": "取值须与 constraints.json 的 priority_levels 一致"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10,
+      "description": "安排理由:为什么放在这个时段,引用待办原文中的依据"
+    }
+  }
+}
